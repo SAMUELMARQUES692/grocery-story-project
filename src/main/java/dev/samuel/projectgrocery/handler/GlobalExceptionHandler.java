@@ -7,10 +7,12 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.LocalDateTime;
@@ -69,6 +71,13 @@ public class GlobalExceptionHandler {
         log.warn("Endpoint não encotrado: {}", ex.getResourcePath());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(
                 "ENDPOINT_NAO_ENCONTRADO", "Erro em encontrar o endpoint solicitado"));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> parametroIncorreto(MethodArgumentTypeMismatchException ex) {
+        log.warn("Parâmetro '{}' recebeu '{}', esperado {}", ex.getName(), ex.getValue(), ex.getRequiredType().getSimpleName());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorResponse(
+                "PARAMETRO_INVALIDO", "O parâmetro '" + ex.getName() + "' é inválido"));
     }
 
     @ExceptionHandler(Exception.class)

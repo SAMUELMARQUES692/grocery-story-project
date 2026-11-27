@@ -16,4 +16,6 @@ public interface ProdutoImagemRepository extends JpaRepository<ProdutoImagem, Lo
 
     @Query("SELECT COALESCE(MAX(i.ordem), -1) FROM ProdutoImagem i WHERE i.produtoLoja.id = :produtoLojaId")
     Integer maiorOrdem(@Param("produtoLojaId") Long produtoLojaId);
+
+    List<ProdutoImagem> findByProdutoLojaProdutoIdOrderByOrdem(Long produtoId);
 }
