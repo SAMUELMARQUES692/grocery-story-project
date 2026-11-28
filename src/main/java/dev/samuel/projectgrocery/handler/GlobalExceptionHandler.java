@@ -68,14 +68,17 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ErrorResponse> endpointNaoEncontrado(NoResourceFoundException ex) {
-        log.warn("Endpoint não encotrado: {}", ex.getResourcePath());
+        log.warn("Endpoint não encontrado: {}", ex.getResourcePath());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(
                 "ENDPOINT_NAO_ENCONTRADO", "Erro em encontrar o endpoint solicitado"));
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> parametroIncorreto(MethodArgumentTypeMismatchException ex) {
-        log.warn("Parâmetro '{}' recebeu '{}', esperado {}", ex.getName(), ex.getValue(), ex.getRequiredType().getSimpleName());
+
+        String tipoEsperado = ex.getRequiredType() == null ? "desconhecido" : ex.getRequiredType().getSimpleName();
+
+        log.warn("Parâmetro '{}' recebeu '{}', esperado {}", ex.getName(), ex.getValue(), tipoEsperado);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorResponse(
                 "PARAMETRO_INVALIDO", "O parâmetro '" + ex.getName() + "' é inválido"));
     }
