@@ -38,6 +38,10 @@ public class EstoqueDeposito {
     @Column(length = 100, nullable = false)
     private String localizacao;
 
+    @Builder.Default
+    @Column(name = "quantidade_reservada", nullable = false)
+    private Integer quantidadeReservada = 0;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -46,4 +50,7 @@ public class EstoqueDeposito {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    public Integer getDisponivel() {
+        return quantidade - quantidadeReservada;
+    }
 }
