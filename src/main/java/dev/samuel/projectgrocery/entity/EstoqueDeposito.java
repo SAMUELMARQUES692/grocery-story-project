@@ -1,5 +1,6 @@
 package dev.samuel.projectgrocery.entity;
 
+import dev.samuel.projectgrocery.exception.EstoqueReservadoInsuficienteException;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -52,5 +53,26 @@ public class EstoqueDeposito {
 
     public Integer getDisponivel() {
         return quantidade - quantidadeReservada;
+    }
+
+    public void reservar(int quantidadeAReservar) {
+        int disponivel = getDisponivel();
+
+        if (quantidadeAReservar > disponivel) {
+            throw new EstoqueReservadoInsuficienteException(quantidadeAReservar);
+        }
+
+        int novaReservar = quantidadeAReservar + quantidadeReservada;
+        setQuantidadeReservada(novaReservar);
+    }
+
+    public void liberarReserva(int quantidadeALiberar) {
+
+        if (quantidadeALiberar > quantidadeReservada) {
+            throw new IllegalStateException("Tentativa de liberar " + quantidadeALiberar + " mas só há " + quantidadeReservada + " reservadas");
+        }
+
+        int liberar = quantidadeReservada - quantidadeALiberar;
+        setQuantidadeReservada(liberar);
     }
 }
