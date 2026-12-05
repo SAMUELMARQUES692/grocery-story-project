@@ -1,6 +1,6 @@
 package dev.samuel.projectgrocery.entity;
 
-import dev.samuel.projectgrocery.exception.EstoqueReservadoInsuficienteException;
+import dev.samuel.projectgrocery.exception.EstoqueDisponivelInsuficienteException;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -59,7 +59,7 @@ public class EstoqueDeposito {
         int disponivel = getDisponivel();
 
         if (quantidadeAReservar > disponivel) {
-            throw new EstoqueReservadoInsuficienteException(quantidadeAReservar);
+            throw new EstoqueDisponivelInsuficienteException(produto.getNome(), quantidadeAReservar, disponivel);
         }
 
         int novaReservar = quantidadeAReservar + quantidadeReservada;
