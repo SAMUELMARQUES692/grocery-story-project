@@ -2,7 +2,9 @@ package dev.samuel.projectgrocery.request;
 
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import lombok.Builder;
 
+@Builder
 public record EnderecoRequest(
         @Size(max = 20, message = "Tamanho máximo de 20 caracteres")
         String estado,
